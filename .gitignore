@@ -1,0 +1,26 @@
+### Tambahan untuk SoSchool ###
+
+# Database/Environment (PENTING: Jangan sampai bocor ke GitHub)
+.env
+application-*.properties
+application-*.yml
+
+# Log files
+*.log
+logs/
+
+# Build/System artifacts
+out/
+build/
+*.class
+*.jar
+*.war
+*.ear
+*.nar
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Maven local repository
+.repository/
