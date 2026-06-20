@@ -15,10 +15,15 @@ public class UserService {
     }
 
     public User createUser(User user) {
-        // Hashing password
+        if(userRepository.existsByEmail(user.getEmail())){
+            throw new RuntimeException("email sudah terdaftar");
+        }
+
+        if(userRepository.existsByPhone(user.getPhone())){
+            throw new RuntimeException("nomor telepon sudah terdaftar");
+        }
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         return userRepository.save(user);
     }
 
-    // Tambahkan method lain untuk read, update, delete sesuai kebutuhan
 }
